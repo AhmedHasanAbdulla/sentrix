@@ -87,15 +87,24 @@
       var submit = form.querySelector('[type=submit]');
       submit.disabled = true; submit.textContent = 'Sending…';
       status.className = 'form-status';
-      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
-      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === 'false') throw new Error(); }); })
+      var data = new FormData(form);
+      var picks = data.getAll('interest');
+      data.delete('interest');
+      if (picks.length) data.append('interest', picks.join(', '));
+      fetch(form.getAttribute('action'), {
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: data
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || j.success !== true) throw new Error((j.body && j.body.message) || j.message || ('HTTP ' + r.status));
+        });
+      })
         .then(function () {
           status.className = 'form-status ok';
           status.textContent = 'Thank you. Your request reached the SentriX team, and we will reply by email.';
           form.reset();
         })
-        .catch(function () {
+        .catch(function (err) {
+          if (window.console) console.warn('Contact form:', err && err.message);
           status.className = 'form-status bad';
           status.textContent = 'The message could not be sent. Please email us directly at ' + to + '.';
         })
