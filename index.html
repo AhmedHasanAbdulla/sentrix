@@ -17,8 +17,8 @@
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/poppins-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js" defer></script><script src="assets/js/pipeline.js" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=19c97e30">
+<script src="assets/js/site.js?v=66ae119f" defer></script><script src="assets/js/pipeline.js?v=29d2bc92" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,30 +70,48 @@
   </div>
 </section>
 
-<section class="band band--panel">
+<section class="band island results-band">
   <div class="wrap">
     <div class="head head--split">
       <h2>Tested against real attacks. Normal work never stopped.</h2>
       <p class="lede">Every threat below was run against SentriX several times while a normal user kept browsing, downloading and connecting. Nothing got through, and the user was never blocked.</p>
     </div>
-    <div class="results">
-<article class="result" aria-labelledby="rs-malware">
-  <header class="result__head"><h3 id="rs-malware">Malware Shield</h3><p>ClamAV and Fuzzy Hash</p></header>
-  <ul class="result__list"><li><span class="result__test">Known malware over HTTPS</span><span class="verdict verdict--block">Blocked 5 of 5</span><span class="result__num">Checked in 197 ms</span></li><li><span class="result__test">Modified malware that antivirus missed</span><span class="verdict verdict--block">Blocked 10 of 10</span><span class="result__num">Similarity 77, blocks at 60</span></li><li><span class="result__test">Clean download</span><span class="verdict verdict--allow">Delivered</span><span class="result__num">168 ms, nothing held up</span></li></ul>
-  <a class="btn btn--quiet result__more" href="solutions.html#malware">Explore Malware Shield <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</article>
-<article class="result" aria-labelledby="rs-data">
-  <header class="result__head"><h3 id="rs-data">Data Guard</h3><p>Data Loss Prevention</p></header>
-  <ul class="result__list"><li><span class="result__test">Payroll file uploaded to a website</span><span class="verdict verdict--block">Blocked 5 of 5</span><span class="result__num">Score 144, blocks at 5</span></li><li><span class="result__test">Same file uploaded to ChatGPT</span><span class="verdict verdict--block">Blocked</span><span class="result__num">The data stayed inside</span></li><li><span class="result__test">One employee number on its own</span><span class="verdict verdict--alert">Alert</span><span class="result__num">Score 3, logged for review</span></li></ul>
-  <a class="btn btn--quiet result__more" href="solutions.html#data">Explore Data Guard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</article>
-<article class="result" aria-labelledby="rs-threat">
-  <header class="result__head"><h3 id="rs-threat">Threat AI</h3><p>Machine-learning engine</p></header>
-  <ul class="result__list"><li><span class="result__test">Port scans, three types</span><span class="verdict verdict--block">Blocked 9 of 9</span><span class="result__num">Blocked in 7–14 s</span></li><li><span class="result__test">SYN floods</span><span class="verdict verdict--block">Blocked 3 of 3</span><span class="result__num">Blocked in 13.3 s on average</span></li><li><span class="result__test">UDP floods, invisible to signatures</span><span class="verdict verdict--block">Blocked 3 of 3</span><span class="result__num">Blocked in 7.7 s on average</span></li></ul>
-  <a class="btn btn--quiet result__more" href="solutions.html#threat">Explore Threat AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</article>
+    <div class="rb rb--rings">
+  <div class="rb__text"><h3>Every attack blocked, every time.</h3><p>Malware, data leaks, scans and floods were each run several times in the SentriX lab. None of them got through.</p></div>
+  <div class="rings" data-grow>
+    <figure class="ring ring--block">
+  <div class="ring__dial"><svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="rg-ms" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs><circle class="ring__track" cx="70" cy="70" r="58"/><circle class="ring__arc" cx="70" cy="70" r="58" stroke="url(#rg-ms)" style="--p:1"/></svg><span class="ring__num">10/10<small></small></span></div>
+  <figcaption><span class="ring__what">malware blocked</span><span class="ring__note">Modified files antivirus missed, caught by Fuzzy Hash</span><a class="ring__link" href="solutions.html#malware">Malware Shield <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></figcaption>
+</figure>
+    <figure class="ring ring--block">
+  <div class="ring__dial"><svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="rg-dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs><circle class="ring__track" cx="70" cy="70" r="58"/><circle class="ring__arc" cx="70" cy="70" r="58" stroke="url(#rg-dg)" style="--p:1"/></svg><span class="ring__num">5/5<small></small></span></div>
+  <figcaption><span class="ring__what">payroll leaks stopped</span><span class="ring__note">Plus the same file uploaded to ChatGPT</span><a class="ring__link" href="solutions.html#data">Data Guard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></figcaption>
+</figure>
+    <figure class="ring ring--live">
+  <div class="ring__dial"><svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="rg-ta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs><circle class="ring__track" cx="70" cy="70" r="58"/><circle class="ring__arc" cx="70" cy="70" r="58" stroke="url(#rg-ta)" style="--p:0.9969"/></svg><span class="ring__num">99.7<small>%</small></span></div>
+  <figcaption><span class="ring__what">detection accuracy</span><span class="ring__note">On a day of traffic the model had never seen</span><a class="ring__link" href="solutions.html#threat">Threat AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></figcaption>
+</figure>
+  </div>
 </div>
-<div class="baseline"><span class="verdict verdict--allow">Never blocked</span><p><strong>The normal user kept working through every test.</strong> 180 of 180 test downloads went through during the baseline, and 745 normal traffic flows raised no alerts.</p></div>
+<div class="rb rb--bars">
+  <ol class="bars" data-grow aria-label="Seconds from the start of an attack to the automatic block">
+    <li class="bar"><span class="bar__label">UDP floods, invisible to signatures</span><span class="bar__row"><span class="bar__fill" style="--w:0.2567"></span><span class="bar__num">7.7 s</span></span><span class="bar__note">average of 3 runs</span></li>
+    <li class="bar"><span class="bar__label">Port scans, three types</span><span class="bar__row"><span class="bar__fill" style="--w:0.4667"></span><span class="bar__num">7–14 s</span></span><span class="bar__note">9 of 9 blocked</span></li>
+    <li class="bar"><span class="bar__label">SYN floods</span><span class="bar__row"><span class="bar__fill" style="--w:0.4433"></span><span class="bar__num">13.3 s</span></span><span class="bar__note">average of 3 runs</span></li>
+    <li class="bar"><span class="bar__label">Slow HTTP denial of service</span><span class="bar__row"><span class="bar__fill" style="--w:0.9667"></span><span class="bar__num">29 s</span></span><span class="bar__note">or sooner, by the connection limit</span></li>
+  </ol>
+  <div class="rb__text"><h3>Attacks shut out in seconds, on their own.</h3><p>Threat AI names each scan or flood and blocks the attacker through the firewall. Nobody has to be watching.</p><a class="btn btn--quiet" href="solutions.html#threat">Explore Threat AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<div class="rb rb--base">
+  <div class="rb__text"><h3>Staff kept working the whole time.</h3><p>A normal user browsed, downloaded and connected through every test and was never blocked.</p></div>
+  <div class="base" data-grow>
+    <figure class="ring ring--allow">
+  <div class="ring__dial"><svg viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="rg-nu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs><circle class="ring__track" cx="70" cy="70" r="58"/><circle class="ring__arc" cx="70" cy="70" r="58" stroke="url(#rg-nu)" style="--p:1"/></svg><span class="ring__num">180<small>/180</small></span></div>
+  <figcaption><span class="ring__what">downloads went through</span><span class="ring__note">Test downloads during the baseline</span><a class="ring__link" href="features.html#performance">All measurements <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></figcaption>
+</figure>
+    <dl class="base__stats"><div><dt>0</dt><dd>alerts in 745 normal traffic flows</dd></div><div><dt>0.07–0.09 s</dt><dd>added to each web page by inspection</dd></div></dl>
+  </div>
+</div>
   </div>
 </section>
 

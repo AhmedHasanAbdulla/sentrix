@@ -60,6 +60,21 @@
     slot.appendChild(f);
   });
 
+  // result rings and bars grow in once when they scroll into view
+  var grows = document.querySelectorAll('[data-grow]');
+  if (grows.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var gio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { requestAnimationFrame(function () { en.target.classList.remove('pre'); }); gio.unobserve(en.target); }
+      });
+    }, { threshold: 0.35 });
+    grows.forEach(function (g) {
+      var r = g.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) return;   // already on screen: show as is
+      g.classList.add('pre'); gio.observe(g);
+    });
+  }
+
   // screenshots: the dot (or the picture) opens it full size in the same frame
   var shots = document.querySelectorAll('figure.shot');
   if (shots.length && window.HTMLDialogElement) {
