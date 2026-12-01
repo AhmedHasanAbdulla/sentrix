@@ -60,6 +60,42 @@
     slot.appendChild(f);
   });
 
+  // screenshots: the dot (or the picture) opens it full size in the same frame
+  var shots = document.querySelectorAll('figure.shot');
+  if (shots.length && window.HTMLDialogElement) {
+    var box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.setAttribute('aria-label', 'Full-size screenshot');
+    document.body.appendChild(box);
+    var opener = null;
+    var close = function () { if (box.open) box.close(); };
+    box.addEventListener('close', function () {
+      document.documentElement.classList.remove('lb-open');
+      box.innerHTML = '';
+      if (opener) opener.focus();
+    });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.shot__zoom') || e.target.tagName === 'IMG') close(); });
+    var open = function (fig, from) {
+      opener = from;
+      var copy = fig.cloneNode(true);
+      var img = copy.querySelector('img');
+      img.removeAttribute('loading'); img.removeAttribute('width'); img.removeAttribute('height');
+      var b = copy.querySelector('.shot__zoom');
+      b.setAttribute('aria-label', 'Close full-size view'); b.title = 'Close';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+      box.appendChild(copy);
+      document.documentElement.classList.add('lb-open');
+      box.showModal();
+      b.focus();
+    };
+    shots.forEach(function (fig) {
+      var b = fig.querySelector('.shot__zoom');
+      var img = fig.querySelector('img');
+      if (b) b.addEventListener('click', function () { open(fig, b); });
+      if (img) img.addEventListener('click', function () { open(fig, b); });
+    });
+  }
+
   // contact form
   var form = document.querySelector('[data-contact]');
   if (form) {

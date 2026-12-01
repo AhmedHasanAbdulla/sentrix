@@ -286,7 +286,24 @@ section{position:relative}
 /* screenshot frame */
 .shot{margin:0;border-radius:12px;border:1px solid var(--rule-strong);background:var(--shot-bg);overflow:hidden;box-shadow:var(--shot-shadow)}
 .shot__bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--rule);background:var(--shot-bar)}
-.shot__bar i{width:9px;height:9px;border-radius:50%;background:var(--shot-dot)}
+.shot__zoom{flex:none;display:grid;place-items:center;width:20px;height:20px;margin:-2px 0;padding:0;border:0;border-radius:50%;background:var(--shot-dot);color:var(--shot-bar);cursor:zoom-in;position:relative;transition:background .15s,color .15s,transform .15s}
+.shot__zoom::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.shot__zoom svg{width:11px;height:11px}
+.shot__zoom:hover,.shot:hover .shot__zoom{background:var(--accent-ink);color:#fff}
+.shot__zoom:hover{transform:scale(1.12)}
+.shot__zoom:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.shot>img{cursor:zoom-in}
+/* full-size viewer: same frame, bigger */
+.lightbox{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible;color:var(--text)}
+.lightbox::backdrop{background:rgba(3,10,20,.8)}
+.lightbox .shot{box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.lightbox .shot>img{cursor:zoom-out;width:auto;height:auto;max-width:96vw;max-height:calc(94vh - 84px);margin-inline:auto}
+.lightbox .shot__zoom{cursor:pointer;background:var(--accent-ink);color:#fff}
+.lightbox .shot__zoom svg{width:10px;height:10px}
+.lightbox[open]{animation:lb-in .18s ease-out}
+@keyframes lb-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lightbox[open]{animation:none}}
+html.lb-open{overflow:hidden}
 .shot__bar span{margin-left:10px;font-size:.74rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shot img{width:100%;background:#fff}
 .shot figcaption{padding:10px 14px;font-size:.8rem;color:var(--text-3);border-top:1px solid var(--rule)}
