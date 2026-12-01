@@ -76,18 +76,24 @@
       <h2>Tested against real attacks. Normal work never stopped.</h2>
       <p class="lede">Every threat below was run against SentriX several times while a normal user kept browsing, downloading and connecting. Nothing got through, and the user was never blocked.</p>
     </div>
-    <div class="table-scroll"><table class="register register--stack">
-<caption>SentriX lab results. Each attack was repeated, with a normal user working on the network the whole time.</caption>
-<thead><tr><th scope="col">Threat</th><th scope="col">Stopped by</th><th scope="col">Outcome</th><th scope="col">Measured</th></tr></thead>
-<tbody>
-<tr><th scope="row">Malware download over HTTPS</th><td class="engine">ClamAV</td><td><span class="verdict verdict--block">Blocked 5 of 5</span></td><td class="res">197 ms response</td></tr>
-<tr><th scope="row">Modified malware, missed by antivirus</th><td class="engine">Fuzzy Hash</td><td><span class="verdict verdict--block">Blocked 10 of 10</span></td><td class="res">similarity 77 / 60</td></tr>
-<tr><th scope="row">Payroll file upload, incl. to ChatGPT</th><td class="engine">Data Loss Prevention</td><td><span class="verdict verdict--block">Blocked every upload</span></td><td class="res">score 144 / 5</td></tr>
-<tr><th scope="row">Port scans (3 scan types)</th><td class="engine">ML engine</td><td><span class="verdict verdict--block">Blocked 9 of 9</span></td><td class="res">7–14 s to block</td></tr>
-<tr><th scope="row">SYN floods</th><td class="engine">ML engine</td><td><span class="verdict verdict--block">Blocked 3 of 3</span></td><td class="res">13.3 s average</td></tr>
-<tr><th scope="row">UDP floods, invisible to signatures</th><td class="engine">ML engine</td><td><span class="verdict verdict--block">Blocked 3 of 3</span></td><td class="res">7.7 s average</td></tr>
-<tr><th scope="row">Normal user, baseline and every attack test</th><td class="engine">All engines</td><td><span class="verdict verdict--allow">Never blocked</span></td><td class="res">180 / 180 baseline</td></tr>
-</tbody></table></div>
+    <div class="results">
+<article class="result" aria-labelledby="rs-malware">
+  <header class="result__head"><h3 id="rs-malware">Malware Shield</h3><p>ClamAV and Fuzzy Hash</p></header>
+  <ul class="result__list"><li><span class="result__test">Known malware over HTTPS</span><span class="verdict verdict--block">Blocked 5 of 5</span><span class="result__num">Checked in 197 ms</span></li><li><span class="result__test">Modified malware that antivirus missed</span><span class="verdict verdict--block">Blocked 10 of 10</span><span class="result__num">Similarity 77, blocks at 60</span></li><li><span class="result__test">Clean download</span><span class="verdict verdict--allow">Delivered</span><span class="result__num">168 ms, nothing held up</span></li></ul>
+  <a class="btn btn--quiet result__more" href="solutions.html#malware">Explore Malware Shield <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article>
+<article class="result" aria-labelledby="rs-data">
+  <header class="result__head"><h3 id="rs-data">Data Guard</h3><p>Data Loss Prevention</p></header>
+  <ul class="result__list"><li><span class="result__test">Payroll file uploaded to a website</span><span class="verdict verdict--block">Blocked 5 of 5</span><span class="result__num">Score 144, blocks at 5</span></li><li><span class="result__test">Same file uploaded to ChatGPT</span><span class="verdict verdict--block">Blocked</span><span class="result__num">The data stayed inside</span></li><li><span class="result__test">One employee number on its own</span><span class="verdict verdict--alert">Alert</span><span class="result__num">Score 3, logged for review</span></li></ul>
+  <a class="btn btn--quiet result__more" href="solutions.html#data">Explore Data Guard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article>
+<article class="result" aria-labelledby="rs-threat">
+  <header class="result__head"><h3 id="rs-threat">Threat AI</h3><p>Machine-learning engine</p></header>
+  <ul class="result__list"><li><span class="result__test">Port scans, three types</span><span class="verdict verdict--block">Blocked 9 of 9</span><span class="result__num">Blocked in 7–14 s</span></li><li><span class="result__test">SYN floods</span><span class="verdict verdict--block">Blocked 3 of 3</span><span class="result__num">Blocked in 13.3 s on average</span></li><li><span class="result__test">UDP floods, invisible to signatures</span><span class="verdict verdict--block">Blocked 3 of 3</span><span class="result__num">Blocked in 7.7 s on average</span></li></ul>
+  <a class="btn btn--quiet result__more" href="solutions.html#threat">Explore Threat AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article>
+</div>
+<div class="baseline"><span class="verdict verdict--allow">Never blocked</span><p><strong>The normal user kept working through every test.</strong> 180 of 180 test downloads went through during the baseline, and 745 normal traffic flows raised no alerts.</p></div>
   </div>
 </section>
 
