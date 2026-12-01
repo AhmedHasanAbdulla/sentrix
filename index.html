@@ -95,136 +95,36 @@
 <section class="band">
   <div class="wrap">
     <div class="head head--split">
-      <h2>One platform. Every way a threat gets in or data gets out.</h2>
-      <p class="lede">Downloads, uploads and connections each pass a different set of engines. Signatures catch what is known; similarity and machine learning catch what is new.</p>
+      <h2>One firewall. Three jobs.</h2>
+      <p class="lede">SentriX sits between the internet and your business. Every file, upload and connection is checked on the way through, so threats stop at the door and your data stays inside.</p>
     </div>
-    <div class="arch island"><div class="arch--h"><svg viewBox="0 0 1000 470" role="img" aria-labelledby="archT archD" font-family="Inter, system-ui, sans-serif">
-<title id="archT">SentriX architecture</title>
-<desc id="archD">Internet traffic enters the SentriX firewall. Suricata and connection limits watch every connection. Web traffic is decrypted by SSL inspection; downloads pass ClamAV then the Fuzzy Hash scanner, uploads pass Data Loss Prevention. The SentriX ML engine turns traffic into flows every 10 seconds, names attacks with a Decision Tree, flags unusual traffic with a One-Class SVM and blocks named attackers through the firewall API. Clean traffic reaches the office network and company servers.</desc>
-<defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8AA0BC"/></marker>
-<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#18C3F2"/></marker>
-<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5AA8FF"/></marker>
-<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF6A4D"/></marker>
-</defs>
-<g font-size="13" fill="#B3C4D9">
-<!-- internet -->
-<rect x="10" y="150" width="120" height="86" rx="10" fill="#0F233B" stroke="rgba(124,166,219,.35)"/>
-<text x="70" y="186" text-anchor="middle" fill="#F5F9FE" font-size="15" font-weight="600">Internet</text>
-<text x="70" y="206" text-anchor="middle" font-size="12">websites, cloud apps,</text>
-<text x="70" y="221" text-anchor="middle" font-size="12">attackers</text>
-<!-- firewall container -->
-<rect x="170" y="20" width="600" height="300" rx="14" fill="rgba(10,91,211,.07)" stroke="#2F7BEA" stroke-width="1.5"/>
-<text x="190" y="48" fill="#F5F9FE" font-size="15" font-weight="600">SentriX Firewall</text>
-<text x="322" y="48" font-size="12">built on OPNsense</text>
-<!-- IDS row -->
-<rect x="190" y="66" width="270" height="56" rx="8" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="206" y="90" fill="#F5F9FE" font-weight="600">Suricata IDS</text>
-<text x="206" y="108" font-size="12">known attack signatures, instant alerts</text>
-<rect x="480" y="66" width="270" height="56" rx="8" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="496" y="90" fill="#F5F9FE" font-weight="600">Connection limits</text>
-<text x="496" y="108" font-size="12">300 per source, 100 new per 10 s</text>
-<!-- SSL -->
-<rect x="190" y="140" width="150" height="160" rx="8" fill="#0B1B2E" stroke="rgba(24,195,242,.5)"/>
-<text x="206" y="166" fill="#F5F9FE" font-weight="600">SSL inspection</text>
-<text x="206" y="186" font-size="12">Squid proxy opens</text>
-<text x="206" y="202" font-size="12">HTTPS so files can</text>
-<text x="206" y="218" font-size="12">be inspected</text>
-<!-- download chain -->
-<rect x="380" y="140" width="170" height="70" rx="8" fill="#0B1B2E" stroke="rgba(24,195,242,.5)"/>
-<text x="396" y="166" fill="#F5F9FE" font-weight="600">ClamAV</text>
-<text x="396" y="186" font-size="12">3.6 million signatures</text>
-<rect x="580" y="140" width="170" height="70" rx="8" fill="#0B1B2E" stroke="rgba(24,195,242,.5)"/>
-<text x="596" y="166" fill="#F5F9FE" font-weight="600">Fuzzy Hash</text>
-<text x="596" y="186" font-size="12">modified malware, ≥ 60</text>
-<!-- upload -->
-<rect x="380" y="230" width="370" height="74" rx="8" fill="#0B1B2E" stroke="rgba(90,168,255,.6)"/>
-<text x="396" y="256" fill="#F5F9FE" font-weight="600">Data Loss Prevention</text>
-<text x="396" y="276" font-size="12">cards, IBANs, CPR numbers, labels, custom rules</text>
-<text x="396" y="292" font-size="12" fill="#8AA0BC">alert at score 2, block at 5</text>
-<!-- arrows in -->
-<path d="M130 193 H186" stroke="#8AA0BC" stroke-width="1.6" marker-end="url(#ah)" fill="none"/>
-<path d="M340 175 H376" stroke="#18C3F2" stroke-width="1.6" marker-end="url(#ahc)" fill="none"/>
-<path d="M550 175 H576" stroke="#18C3F2" stroke-width="1.6" marker-end="url(#ahc)" fill="none"/>
-<path d="M340 265 H376" stroke="#5AA8FF" stroke-width="1.6" marker-end="url(#ahb)" fill="none"/>
-<!-- out to networks -->
-<path d="M770 175 H826" stroke="#18C3F2" stroke-width="1.6" marker-end="url(#ahc)" fill="none"/>
-<path d="M826 265 H774" stroke="#5AA8FF" stroke-width="1.6" marker-end="url(#ahb)" fill="none"/>
-<rect x="830" y="130" width="160" height="80" rx="10" fill="#0F233B" stroke="rgba(124,166,219,.35)"/>
-<text x="910" y="164" text-anchor="middle" fill="#F5F9FE" font-size="15" font-weight="600">Office network</text>
-<text x="910" y="184" text-anchor="middle" font-size="12">staff PCs and devices</text>
-<rect x="830" y="230" width="160" height="80" rx="10" fill="#0F233B" stroke="rgba(124,166,219,.35)"/>
-<text x="910" y="264" text-anchor="middle" fill="#F5F9FE" font-size="15" font-weight="600">Company servers</text>
-<text x="910" y="284" text-anchor="middle" font-size="12">web, files, SSH</text>
-<!-- ML engine -->
-<rect x="170" y="360" width="600" height="100" rx="14" fill="rgba(124,92,255,.07)" stroke="#7C6CF6" stroke-width="1.4"/>
-<text x="190" y="388" fill="#F5F9FE" font-size="15" font-weight="600">SentriX ML Engine</text>
-<rect x="190" y="400" width="150" height="46" rx="7" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="204" y="420" fill="#F5F9FE" font-size="12" font-weight="600">Flow capture</text>
-<text x="204" y="436" font-size="11.5">every 10 seconds</text>
-<rect x="356" y="400" width="170" height="46" rx="7" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="370" y="420" fill="#F5F9FE" font-size="12" font-weight="600">Decision Tree</text>
-<text x="370" y="436" font-size="11.5">names the attack</text>
-<rect x="540" y="400" width="210" height="46" rx="7" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="554" y="420" fill="#F5F9FE" font-size="12" font-weight="600">One-Class SVM</text>
-<text x="554" y="436" font-size="11.5">flags unusual traffic for review</text>
-<path d="M340 423 H352" stroke="#8AA0BC" stroke-width="1.4" marker-end="url(#ah)" fill="none"/>
-<path d="M526 423 H536" stroke="#8AA0BC" stroke-width="1.4" marker-end="url(#ah)" fill="none"/>
-<!-- copy of traffic down, block up -->
-<path d="M255 322 V356" stroke="#8AA0BC" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ah)" fill="none"/>
-<text x="262" y="344" font-size="11.5">traffic copy</text>
-<path d="M440 398 V326" stroke="#FF6A4D" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ahr)" fill="none"/>
-<text x="448" y="344" font-size="11.5" fill="#FF8D75">auto-block named attackers (API)</text>
-</g>
-</svg></div><div class="arch--v"><svg viewBox="0 0 360 780" role="img" aria-labelledby="archVT" font-family="Inter, system-ui, sans-serif">
-<title id="archVT">SentriX architecture</title>
-<defs><marker id="vah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8AA0BC"/></marker>
-<marker id="vahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#18C3F2"/></marker>
-<marker id="vahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5AA8FF"/></marker>
-<marker id="vahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF6A4D"/></marker></defs>
-<g font-size="13" fill="#B3C4D9">
-<rect x="90" y="4" width="180" height="56" rx="10" fill="#0F233B" stroke="rgba(124,166,219,.35)"/>
-<text x="180" y="28" text-anchor="middle" fill="#F5F9FE" font-size="15" font-weight="600">Internet</text>
-<text x="180" y="47" text-anchor="middle" font-size="12">websites, cloud apps, attackers</text>
-<path d="M180 62 V86" stroke="#8AA0BC" stroke-width="1.6" marker-end="url(#vah)"/>
-<rect x="4" y="90" width="352" height="440" rx="14" fill="rgba(10,91,211,.07)" stroke="#2F7BEA" stroke-width="1.5"/>
-<text x="20" y="116" fill="#F5F9FE" font-size="15" font-weight="600">SentriX Firewall</text>
-<rect x="20" y="130" width="155" height="58" rx="8" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="32" y="153" fill="#F5F9FE" font-weight="600">Suricata IDS</text><text x="32" y="172" font-size="11.5">instant alerts</text>
-<rect x="185" y="130" width="155" height="58" rx="8" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="197" y="153" fill="#F5F9FE" font-weight="600">Connection limits</text><text x="197" y="172" font-size="11.5">300 per source</text>
-<rect x="20" y="200" width="320" height="58" rx="8" fill="#0B1B2E" stroke="rgba(24,195,242,.5)"/>
-<text x="32" y="223" fill="#F5F9FE" font-weight="600">SSL inspection</text><text x="32" y="242" font-size="11.5">opens HTTPS so files can be inspected</text>
-<path d="M100 260 V284" stroke="#18C3F2" stroke-width="1.6" marker-end="url(#vahc)"/>
-<path d="M262 260 V284" stroke="#5AA8FF" stroke-width="1.6" marker-end="url(#vahb)"/>
-<text x="108" y="277" font-size="11" fill="#18C3F2">downloads</text><text x="270" y="277" font-size="11" fill="#5AA8FF">uploads</text>
-<rect x="20" y="288" width="160" height="58" rx="8" fill="#0B1B2E" stroke="rgba(24,195,242,.5)"/>
-<text x="32" y="311" fill="#F5F9FE" font-weight="600">ClamAV</text><text x="32" y="330" font-size="11.5">3.6 million signatures</text>
-<path d="M100 348 V372" stroke="#18C3F2" stroke-width="1.6" marker-end="url(#vahc)"/>
-<rect x="20" y="376" width="160" height="58" rx="8" fill="#0B1B2E" stroke="rgba(24,195,242,.5)"/>
-<text x="32" y="399" fill="#F5F9FE" font-weight="600">Fuzzy Hash</text><text x="32" y="418" font-size="11.5">edited malware, ≥ 60</text>
-<rect x="192" y="288" width="148" height="146" rx="8" fill="#0B1B2E" stroke="rgba(90,168,255,.6)"/>
-<text x="204" y="311" fill="#F5F9FE" font-weight="600">Data Loss</text><text x="204" y="328" fill="#F5F9FE" font-weight="600">Prevention</text>
-<text x="204" y="350" font-size="11.5">cards, IBANs, CPR</text><text x="204" y="366" font-size="11.5">numbers, labels,</text><text x="204" y="382" font-size="11.5">custom rules</text>
-<text x="204" y="410" font-size="11.5" fill="#8AA0BC">alert 2 · block 5</text>
-<path d="M100 436 V470" stroke="#18C3F2" stroke-width="1.6" marker-end="url(#vahc)"/>
-<path d="M262 470 V438" stroke="#5AA8FF" stroke-width="1.6" marker-end="url(#vahb)"/>
-<rect x="20" y="474" width="320" height="44" rx="8" fill="#0F233B" stroke="rgba(124,166,219,.35)"/>
-<text x="180" y="501" text-anchor="middle" fill="#F5F9FE" font-weight="600">Office network and company servers</text>
-<path d="M60 532 V588" stroke="#8AA0BC" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#vah)"/>
-<text x="68" y="564" font-size="11.5">traffic copy</text>
-<path d="M290 588 V534" stroke="#FF6A4D" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#vahr)"/>
-<text x="196" y="564" font-size="11.5" fill="#FF8D75">auto-block (API)</text>
-<rect x="4" y="592" width="352" height="184" rx="14" fill="rgba(124,92,255,.07)" stroke="#7C6CF6" stroke-width="1.4"/>
-<text x="20" y="618" fill="#F5F9FE" font-size="15" font-weight="600">SentriX ML Engine</text>
-<rect x="20" y="632" width="320" height="38" rx="7" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="32" y="656" fill="#F5F9FE" font-size="12.5" font-weight="600">Flow capture</text><text x="150" y="656" font-size="12">every 10 seconds</text>
-<rect x="20" y="678" width="320" height="38" rx="7" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="32" y="702" fill="#F5F9FE" font-size="12.5" font-weight="600">Decision Tree</text><text x="150" y="702" font-size="12">names the attack</text>
-<rect x="20" y="724" width="320" height="38" rx="7" fill="#0B1B2E" stroke="rgba(124,166,219,.3)"/>
-<text x="32" y="748" fill="#F5F9FE" font-size="12.5" font-weight="600">One-Class SVM</text><text x="150" y="748" font-size="12">flags unusual traffic</text>
+    <div class="arch island"><div class="arch--h"><svg viewBox="0 0 1000 400" role="img" aria-labelledby="archT archD" font-family="Inter, system-ui, sans-serif">
+<title id="archT">How SentriX protects a business</title>
+<desc id="archD">Internet traffic passes through SentriX before it reaches your business. SentriX does three jobs: it stops infected files, stops data leaks, and blocks attackers automatically. It runs in the background, so staff keep working as normal.</desc>
+<defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#18C3F2"/></marker></defs><g fill="#B3C4D9">
+<rect x="10" y="140" width="160" height="110" rx="12" fill="#0F233B" stroke="rgba(124,166,219,.35)"/><text x="90.0" y="178" text-anchor="middle" fill="#F5F9FE" font-size="17" font-weight="600">The internet</text><text x="90.0" y="202" text-anchor="middle" font-size="13">websites, email links,</text><text x="90.0" y="219" text-anchor="middle" font-size="13">cloud apps</text>
+<rect x="210" y="20" width="580" height="360" rx="16" fill="rgba(10,91,211,.08)" stroke="#2F7BEA" stroke-width="1.5"/>
+<text x="234" y="54" fill="#F5F9FE" font-size="18" font-weight="700">SentriX</text>
+<text x="310" y="54" font-size="13">checks everything on the way through</text>
+<rect x="234" y="74" width="532" height="82" rx="12" fill="#0C1D33" stroke="rgba(124,166,219,.28)"/><circle cx="274" cy="115.0" r="22" fill="#18C3F2" fill-opacity=".14"/><g transform="translate(274 115.0)"><path d="M-8 -11h10l6 6v16h-16z" fill="none" stroke="#18C3F2" stroke-width="2" stroke-linejoin="round"/><path d="M2 -11v6h6" fill="none" stroke="#18C3F2" stroke-width="2" stroke-linejoin="round"/><path d="M-4 1l8 8M4 1l-8 8" stroke="#18C3F2" stroke-width="2" stroke-linecap="round"/></g><text x="314" y="109" fill="#F5F9FE" font-size="17" font-weight="600">Stops infected files</text><text x="314" y="133" font-size="14">Checks every download, even disguised malware.</text><rect x="234" y="170" width="532" height="82" rx="12" fill="#0C1D33" stroke="rgba(124,166,219,.28)"/><circle cx="274" cy="211.0" r="22" fill="#5AA8FF" fill-opacity=".14"/><g transform="translate(274 211.0)"><rect x="-9" y="-3" width="18" height="14" rx="3" fill="none" stroke="#5AA8FF" stroke-width="2"/><path d="M-5 -3v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#5AA8FF" stroke-width="2"/><circle cx="0" cy="4" r="1.8" fill="#5AA8FF"/></g><text x="314" y="205" fill="#F5F9FE" font-size="17" font-weight="600">Stops data leaks</text><text x="314" y="229" font-size="14">Catches card numbers, IBANs and CPR numbers on the way out.</text><rect x="234" y="266" width="532" height="82" rx="12" fill="#0C1D33" stroke="rgba(124,166,219,.28)"/><circle cx="274" cy="307.0" r="22" fill="#FF6A4D" fill-opacity=".14"/><g transform="translate(274 307.0)"><path d="M0 -12l10 4v7c0 7-4.5 11-10 13c-5.5-2-10-6-10-13v-7z" fill="none" stroke="#FF6A4D" stroke-width="2" stroke-linejoin="round"/><path d="M-4 1l3 3l6-6" fill="none" stroke="#FF6A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="314" y="301" fill="#F5F9FE" font-size="17" font-weight="600">Blocks attackers on its own</text><text x="314" y="325" font-size="14">Learns normal traffic and shuts out attacks automatically.</text>
+<text x="500" y="368" text-anchor="middle" font-size="13" fill="#8FA6C2">Runs quietly in the background. Staff keep working as normal.</text>
+<rect x="830" y="140" width="160" height="110" rx="12" fill="#0F233B" stroke="rgba(124,166,219,.35)"/><text x="910.0" y="178" text-anchor="middle" fill="#F5F9FE" font-size="17" font-weight="600">Your business</text><text x="910.0" y="202" text-anchor="middle" font-size="13">staff, computers,</text><text x="910.0" y="219" text-anchor="middle" font-size="13">customer data</text>
+<path d="M172 195H206" stroke="#18C3F2" stroke-width="2" marker-end="url(#pa)"/>
+<path d="M792 195H826" stroke="#18C3F2" stroke-width="2" marker-end="url(#pa)"/>
+</g></svg></div><div class="arch--v"><svg viewBox="0 0 360 700" role="img" aria-labelledby="archVT" font-family="Inter, system-ui, sans-serif">
+<title id="archVT">How SentriX protects a business</title>
+<defs><marker id="pav" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#18C3F2"/></marker></defs><g fill="#B3C4D9">
+<rect x="60" y="0" width="240" height="88" rx="12" fill="#0F233B" stroke="rgba(124,166,219,.35)"/><text x="180.0" y="38" text-anchor="middle" fill="#F5F9FE" font-size="17" font-weight="600">The internet</text><text x="180.0" y="62" text-anchor="middle" font-size="13">websites, email links, cloud apps</text>
+<path d="M180 92V118" stroke="#18C3F2" stroke-width="2" marker-end="url(#pav)"/>
+<rect x="4" y="122" width="352" height="440" rx="16" fill="rgba(10,91,211,.08)" stroke="#2F7BEA" stroke-width="1.5"/>
+<text x="22" y="154" fill="#F5F9FE" font-size="18" font-weight="700">SentriX</text>
+<text x="22" y="174" font-size="12.5">checks everything on the way through</text>
+<rect x="18" y="190" width="324" height="92" rx="12" fill="#0C1D33" stroke="rgba(124,166,219,.28)"/><circle cx="58" cy="236.0" r="22" fill="#18C3F2" fill-opacity=".14"/><g transform="translate(58 236.0)"><path d="M-8 -11h10l6 6v16h-16z" fill="none" stroke="#18C3F2" stroke-width="2" stroke-linejoin="round"/><path d="M2 -11v6h6" fill="none" stroke="#18C3F2" stroke-width="2" stroke-linejoin="round"/><path d="M-4 1l8 8M4 1l-8 8" stroke="#18C3F2" stroke-width="2" stroke-linecap="round"/></g><text x="94" y="220" fill="#F5F9FE" font-size="15" font-weight="600">Stops infected files</text><text x="94" y="242" font-size="12.5">Checks every download, even</text><text x="94" y="259" font-size="12.5">malware that has been changed</text><text x="94" y="276" font-size="12.5">to hide.</text><rect x="18" y="294" width="324" height="92" rx="12" fill="#0C1D33" stroke="rgba(124,166,219,.28)"/><circle cx="58" cy="340.0" r="22" fill="#5AA8FF" fill-opacity=".14"/><g transform="translate(58 340.0)"><rect x="-9" y="-3" width="18" height="14" rx="3" fill="none" stroke="#5AA8FF" stroke-width="2"/><path d="M-5 -3v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#5AA8FF" stroke-width="2"/><circle cx="0" cy="4" r="1.8" fill="#5AA8FF"/></g><text x="94" y="324" fill="#F5F9FE" font-size="15" font-weight="600">Stops data leaks</text><text x="94" y="346" font-size="12.5">Catches card numbers, IBANs</text><text x="94" y="363" font-size="12.5">and CPR numbers before they</text><text x="94" y="380" font-size="12.5">leave.</text><rect x="18" y="398" width="324" height="92" rx="12" fill="#0C1D33" stroke="rgba(124,166,219,.28)"/><circle cx="58" cy="444.0" r="22" fill="#FF6A4D" fill-opacity=".14"/><g transform="translate(58 444.0)"><path d="M0 -12l10 4v7c0 7-4.5 11-10 13c-5.5-2-10-6-10-13v-7z" fill="none" stroke="#FF6A4D" stroke-width="2" stroke-linejoin="round"/><path d="M-4 1l3 3l6-6" fill="none" stroke="#FF6A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="94" y="428" fill="#F5F9FE" font-size="15" font-weight="600">Blocks attackers on its own</text><text x="94" y="450" font-size="12.5">Learns what normal traffic</text><text x="94" y="467" font-size="12.5">looks like and shuts out</text><text x="94" y="484" font-size="12.5">attacks automatically.</text>
+<text x="180" y="516" text-anchor="middle" font-size="12.5" fill="#8FA6C2">Runs quietly in the background.</text>
+<text x="180" y="534" text-anchor="middle" font-size="12.5" fill="#8FA6C2">Staff keep working as normal.</text>
+<path d="M180 566V592" stroke="#18C3F2" stroke-width="2" marker-end="url(#pav)"/>
+<rect x="60" y="596" width="240" height="100" rx="12" fill="#0F233B" stroke="rgba(124,166,219,.35)"/><text x="180.0" y="634" text-anchor="middle" fill="#F5F9FE" font-size="17" font-weight="600">Your business</text><text x="180.0" y="658" text-anchor="middle" font-size="13">staff, computers,</text><text x="180.0" y="675" text-anchor="middle" font-size="13">customer data</text>
 </g></svg></div></div>
-    <div class="arch-legend"><span><i style="background:#18C3F2"></i>Downloads</span><span><i style="background:#5AA8FF"></i>Uploads</span><span><i style="background:#7C6CF6"></i>Flow analysis</span><span><i style="background:#FF6A4D"></i>Automatic block</span></div>
   </div>
 </section>
 

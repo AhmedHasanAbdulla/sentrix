@@ -27,5 +27,5 @@ Domain email (free forwarding to Gmail with ImprovMX)
        MX    @    mx2.improvmx.com   priority 20
        TXT   @    v=spf1 include:spf.improvmx.com ~all
 
-Contact form: uses FormSubmit (free). The FIRST message sent from the live site
-triggers a confirmation email to info@ - click "Activate" once.
+Contact form: uses Web3Forms (free, 250 messages a month). Put the access key
+from web3forms.com into "web3forms_key" in _build/config.py and rebuild.
