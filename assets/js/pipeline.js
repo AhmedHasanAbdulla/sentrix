@@ -43,6 +43,9 @@
 
   // which gates inspect which lane
   var APPLIES = [[0, 1, 2], [0, 3], [4]];
+  // travel direction per lane: downloads and connections come in from the internet (left to right),
+  // uploads leave the network for the internet (right to left)
+  var DIR = [1, -1, 1];
 
   function geom() {
     var r = lanesEl.getBoundingClientRect();
@@ -85,6 +88,13 @@
 
   function small() { return window.innerWidth < 720; }
 
+  // where a packet stops: just inside the column of the engine that blocks it, on the side it arrives from
+  function stopFor(item, w, g) {
+    var d = DIR[item.lane], pad = Math.min(g.col * 0.5, w / 2 + 6);
+    if (item.stop < 0) return d > 0 ? g.end + 60 : g.left - 60;
+    return d > 0 ? g.left + g.col * item.stop + pad : g.left + g.col * (item.stop + 1) - pad;
+  }
+
   function spawn(item) {
     var lane = laneEls[item.lane];
     var el = document.createElement('span');
@@ -94,10 +104,10 @@
     lane.appendChild(el);
     var g = geom();
     var w = el.offsetWidth;
-    var startX = g.left + w / 2 - 10;
+    var d = DIR[item.lane];
+    var startX = d > 0 ? g.left + w / 2 - 10 : g.end - w / 2 + 10;
     el.style.opacity = '0';
-    var stopX = item.stop >= 0 ? g.left + g.col * item.stop + Math.min(g.col * 0.5, w / 2 + 6) : g.end + 60;
-    return { item: item, el: el, x: startX, stopX: stopX, w: w, state: 'move', t: 0, speed: Math.max(70, g.w / 9) };
+    return { item: item, el: el, x: startX, stopX: stopFor(item, w, g), w: w, dir: d, state: 'move', t: 0, speed: Math.max(70, g.w / 9) };
   }
 
   var live = [];
@@ -116,7 +126,7 @@
     if (spawnClock <= 0) {
       var next = SCRIPT[idx % SCRIPT.length];
       var gap = Math.max(170, g.col * 1.6);
-      var busy = live.some(function (p) { return p.item.lane === next.lane && p.state !== 'fade' && (p.state === 'held' || p.x < g.left + gap); });
+      var busy = live.some(function (p) { return p.item.lane === next.lane && p.state !== 'fade' && (p.state === 'held' || (p.dir > 0 ? p.x < g.left + gap : p.x > g.end - gap)); });
       if (busy) spawnClock = 0.25;
       else {
         live.push(spawn(next));
@@ -128,18 +138,20 @@
       var p = live[i];
       if (p.state === 'move') {
         if (p.el.style.opacity !== '') { var op = Math.min(1, (parseFloat(p.el.style.opacity) || 0) + dt * 4); p.el.style.opacity = op >= 1 ? '' : op; }
-        var remaining = p.stopX - p.x;
+        var remaining = (p.stopX - p.x) * p.dir;
         var v = p.speed;
         if (p.item.stop >= 0 && remaining < 60) v = Math.max(18, p.speed * (remaining / 60)); // ease into the gate
-        p.x += v * dt;
+        p.x += v * dt * p.dir;
         if (p.item.stop < 0) {
-          var lastGate = APPLIES[p.item.lane][APPLIES[p.item.lane].length - 1];
-          if (p.x > g.left + g.col * lastGate + 10 && !p.el.classList.contains('is-passed')) {
+          var gl = APPLIES[p.item.lane];
+          var lastGate = gl[gl.length - 1];   // the deciding engine: last one passed going right, DLP going left
+          var cleared = p.dir > 0 ? p.x > g.left + g.col * lastGate + 10 : p.x < g.left + g.col * lastGate - 10;
+          if (cleared && !p.el.classList.contains('is-passed')) {
             p.el.classList.add('is-passed');
             log(p.item);
           }
-          if (p.x > g.end + 40) { p.state = 'fade'; p.t = 0; }
-        } else if (p.x >= p.stopX - 0.5) {
+          if (p.dir > 0 ? p.x > g.end + 40 : p.x - p.w / 2 < g.left + 2) { p.state = 'fade'; p.t = 0; }
+        } else if (p.dir > 0 ? p.x >= p.stopX - 0.5 : p.x <= p.stopX + 0.5) {
           p.x = p.stopX; p.state = 'held'; p.t = 0;
           p.el.classList.add('is-stopped');
           var tag = document.createElement('span');
@@ -161,7 +173,7 @@
         var o = Math.max(0, 1 - p.t / 0.5);
         p.el.style.opacity = o;
         if (p.tagEl) p.tagEl.style.opacity = o;
-        if (p.item.stop < 0) p.x += p.speed * dt;
+        if (p.item.stop < 0) p.x += p.speed * dt * p.dir;
         if (o === 0) {
           p.el.remove();
           if (p.tagEl) p.tagEl.remove();
@@ -195,7 +207,7 @@
         tag.className = 'tag show'; tag.innerHTML = ICON.shield; tag.appendChild(document.createTextNode(it.tag)); tag.style.left = p.x + 'px';
         p.el.parentNode.appendChild(tag);
       } else {
-        p.x = g.left + (g.end - g.left) * spots[k];
+        p.x = g.left + (g.end - g.left) * (p.dir > 0 ? spots[k] : 1 - spots[k]);
         p.el.classList.add('is-passed');
       }
       p.el.style.left = p.x + 'px';
@@ -231,7 +243,7 @@
     makeTicks();
     live.forEach(function (p) {
       var g = geom();
-      p.stopX = p.item.stop >= 0 ? g.left + g.col * p.item.stop + Math.min(g.col * 0.5, p.w / 2 + 6) : g.end + 60;
+      p.stopX = stopFor(p.item, p.w, g);
       if (p.state === 'held') { p.x = p.stopX; p.el.style.left = p.x + 'px'; if (p.tagEl) p.tagEl.style.left = p.x + 'px'; }
     });
   });
@@ -259,7 +271,7 @@
     live.push(held);
     log(SCRIPT[0], 0);
     var a = spawn(SCRIPT[2]);
-    a.el.style.opacity = ''; a.x = g.left + g.col * 1.6; a.el.style.left = a.x + 'px'; live.push(a);
+    a.el.style.opacity = ''; a.x = Math.max(a.stopX + g.col * 0.6, g.left + g.col * 4.3); a.el.style.left = a.x + 'px'; live.push(a);
     var b = spawn(SCRIPT[4]);
     b.el.style.opacity = ''; b.x = g.left + g.col * 2.3; b.el.style.left = b.x + 'px'; live.push(b);
     var c = spawn(SCRIPT[11]);
